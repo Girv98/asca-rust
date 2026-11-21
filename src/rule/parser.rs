@@ -4,7 +4,7 @@ use crate :: {
     error :: RuleSyntaxError, 
     rule  :: { BinMod, ModKind, Rule, SpecMod }, 
     word  :: { Diacritic, FeatKind, FeatureCategory, NodeKind, Segment, SupraKind, Tone }, 
-    CARDINALS_MAP, DIACRITS
+    CARDINALS_MAP, DIACRITICS
 };
 use super :: { Modifiers, Mods, Position, Token, TokenKind };
 
@@ -1062,16 +1062,16 @@ impl Parser {
         while matches!(self.curr_tkn.kind, TokenKind::Diacritic(_)) {
             let dia = self.eat();
             let d = dia.kind.as_diacritic().unwrap();
-            if let Err((mod_index, is_node)) = ipa.check_and_apply_diacritic(&DIACRITS[*d as usize]) {
+            if let Err((mod_index, is_node)) = ipa.check_and_apply_diacritic(&DIACRITICS[*d as usize]) {
                 if !is_node {
                     let ft = FeatKind::from_usize(mod_index);
-                    let positive = if let Some(bin_mod) = DIACRITS[*d as usize].prereqs.feats[mod_index] {
+                    let positive = if let Some(bin_mod) = DIACRITICS[*d as usize].prereqs.feats[mod_index] {
                         bin_mod == BinMod::Positive
                     } else { unreachable!() };
                     return Err(RuleSyntaxError::DiacriticDoesNotMeetPreReqsFeat(pos, dia.position, ft.to_string(), positive))
                 } else {
                     let nt = NodeKind::from_usize(mod_index);
-                    let positive = if let Some(bin_mod) = DIACRITS[*d as usize].prereqs.nodes[mod_index] {
+                    let positive = if let Some(bin_mod) = DIACRITICS[*d as usize].prereqs.nodes[mod_index] {
                         bin_mod == BinMod::Positive
                     } else { unreachable!() };
                     return Err(RuleSyntaxError::DiacriticDoesNotMeetPreReqsNode(pos, dia.position, nt.to_string(), positive))
@@ -1219,7 +1219,7 @@ impl Parser {
             while matches!(self.curr_tkn.kind, TokenKind::Diacritic(_)) {
                 let dia = self.eat();
                 end = dia.position.end;
-                diacrits.push(&DIACRITS[*dia.kind.as_diacritic().unwrap() as usize]);
+                diacrits.push(&DIACRITICS[*dia.kind.as_diacritic().unwrap() as usize]);
             }
 
             let params = Self::diacritics_as_params(&diacrits)?;

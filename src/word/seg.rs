@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use crate  :: {
     error  :: RuleRuntimeError, 
     rule   :: { Alpha, AlphaChar, AlphaMod, BinMod, ModKind, Modifiers, PlaceMod, Position, SupraSegs }, 
-    CARDINALS_MAP, DIACRITS 
+    CARDINALS_MAP, DIACRITICS 
 };
 use super  :: { Class, Diacritic, DiaMods, FeatKind, NodeKind, Place };
 
@@ -156,7 +156,7 @@ impl Segment {
         for (candidate_segment , cand_graph, _) in candidates {
             let mut current_segment = candidate_segment;
             let mut buffer = cand_graph.to_string();
-            for d in DIACRITS.iter() {
+            for d in DIACRITICS.iter() {
                 if self.match_diacritic_modifiers(&d.prereqs).is_ok() && self.match_diacritic_modifiers(&d.payload).is_ok() {
                     let before = current_segment;
                     current_segment.apply_diacritic_payload(&d.payload);

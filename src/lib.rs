@@ -4,10 +4,7 @@ pub mod rule;
 pub mod error;
 mod alias;
 
-use indexmap::IndexMap;
 use rayon::iter::{IndexedParallelIterator, IntoParallelRefIterator, ParallelIterator};
-use serde::Deserialize;
-use std::collections::HashMap;
 use wasm_bindgen::prelude::*;
 use std::sync::LazyLock;
 
@@ -19,7 +16,9 @@ use error :: { ASCAError,  * };
 use rule  :: { trace::Change, BinMod, Rule, RuleGroup };
 
 
-// Exposes CARDINALS_MAP := phf::OrderedMap<&'static str, Segment>>()
+// Exposes:
+// CARDINALS_MAP := phf::OrderedMap<&'static str, Segment>>
+// DIACRITICS := [Diacritic]
 include!(concat!(env!("OUT_DIR"), "/codegen.rs"));
 
 static CARDINALS_TRIE: LazyLock<Trie> = LazyLock::new(|| {
@@ -28,60 +27,6 @@ static CARDINALS_TRIE: LazyLock<Trie> = LazyLock::new(|| {
     trie
 });
 
-const DIACRITIC_FILE: &'static str = include_str!("diacritics.json");
-static DIACRITS: LazyLock<Vec<Diacritic>> = LazyLock::new(|| {
-#[derive(Debug, Copy, Clone, PartialEq, Eq, Deserialize, Hash)]
-        pub enum DiaFeatType {
-            Root, Manner, Laryngeal, Place, Labial, Coronal, Dorsal, Pharyngeal, 
-            /*RUT*/ Consonantal, Sonorant, Syllabic, 
-            /*MAN*/ Continuant, Approximant, Lateral, Nasal, DelayedRelease, Strident, Rhotic, Click, Double,
-            /*LAR*/ Voice, SpreadGlottis, ConstrGlottis, 
-            /*LAB*/ Labiodental, Round, 
-            /*COR*/ Anterior, Distributed, 
-            /*DOR*/ Front, Back, High, Low, Tense, Reduced, 
-            /*PHR*/ AdvancedTongueRoot, RetractedTongueRoot, 
-        }
-        
-        #[derive(Deserialize)]
-        struct DT {
-            pub name: String,
-            pub diacrit: char,
-            pub prereqs: Option<HashMap<DiaFeatType, bool>>,
-            pub payload: Option<HashMap<DiaFeatType, bool>>,
-        }
-
-        impl DT {
-            pub fn hm_to_mod(&self, hm: &Option<HashMap<DiaFeatType, bool>>) -> DiaMods {
-                let mut args = DiaMods::new();
-                let Some(s) = hm else { return args };
-                debug_assert!(DiaFeatType::Consonantal as usize == args.nodes.len());
-                for (key, value) in s.iter() {
-                    let k = *key as usize;
-                    match value {
-                        true  if k >= args.nodes.len() => args.feats[k - args.nodes.len()] = Some(BinMod::Positive),
-                        false if k >= args.nodes.len() => args.feats[k - args.nodes.len()] = Some(BinMod::Negative),
-                    
-                        true  => args.nodes[k] = Some(BinMod::Positive),
-                        false => args.nodes[k] = Some(BinMod::Negative),
-                    }
-                }
-                args
-            }
-
-            pub fn to_diacritic(&self) ->  Diacritic {
-                Diacritic { 
-                    name: self.name.clone(), 
-                    diacrit: self.diacrit, 
-                    prereqs: self.hm_to_mod(&self.prereqs), 
-                    payload: self.hm_to_mod(&self.payload)
-                }
-            }
-        }
-
-        let dt: Vec<DT> = serde_json::from_str(DIACRITIC_FILE).unwrap();
-
-        dt.iter().map(|x| x.to_diacritic()).collect()
-});
 
 fn apply_rule_groups(rules: &[Vec<Rule>], phrases: &[Phrase]) -> Result<Vec<Phrase>, ASCAError> {
     let mut transformed_phrases: Vec<Phrase> = Vec::with_capacity(phrases.len());

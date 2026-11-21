@@ -2,7 +2,7 @@ use crate  :: {
     error  :: AliasSyntaxError, 
     rule   :: { BinMod, SpecMod, ModKind, Modifiers, Mods }, 
     word   :: { FeatKind, NodeKind, Segment, SupraKind },
-    CARDINALS_MAP, DIACRITS
+    CARDINALS_MAP, DIACRITICS
 };
 
 use super::{AliasKind, AliasPosition, AliasToken, AliasTokenKind, FeatureCategory, Transformation};
@@ -275,17 +275,17 @@ impl AliasParser {
         while matches!(self.curr_tkn.kind, AliasTokenKind::Diacritic(_)) {
             let dia = self.eat();
             let d = dia.kind.as_diacritic().unwrap();
-            if let Err((mod_index, is_node)) = ipa.check_and_apply_diacritic(&DIACRITS[*d as usize]) {
+            if let Err((mod_index, is_node)) = ipa.check_and_apply_diacritic(&DIACRITICS[*d as usize]) {
                 if !is_node {
                     let ft = FeatKind::from_usize(mod_index);
-                    let positive = match DIACRITS[*d as usize].prereqs.feats[mod_index] {
+                    let positive = match DIACRITICS[*d as usize].prereqs.feats[mod_index] {
                         Some(b) => b == BinMod::Positive,
                         _ => unreachable!(),
                     };
                     return Err(AliasSyntaxError::DiacriticDoesNotMeetPreReqsFeat(pos, dia.position, ft.to_string(), positive))
                 } else {
                     let nk = NodeKind::from_usize(mod_index);
-                    let positive = match DIACRITS[*d as usize].prereqs.nodes[mod_index] {
+                    let positive = match DIACRITICS[*d as usize].prereqs.nodes[mod_index] {
                          Some(b) => b == BinMod::Positive,
                         _ => unreachable!(),
                     };

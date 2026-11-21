@@ -6,7 +6,7 @@ use std :: {
 use crate :: {
     error :: RuleSyntaxError, 
     word  :: { FeatKind, FeatureCategory, NodeKind, SupraKind }, 
-    CARDINALS_TRIE, DIACRITS
+    CARDINALS_TRIE, DIACRITICS
 };
 
 #[derive(Debug, Copy, Clone, PartialEq, Eq)]
@@ -452,7 +452,7 @@ impl<'a> Lexer<'a> {
         let start = self.pos;
 
         let char = self.cur_as_ipa();
-        for (i, d) in DIACRITS.iter().enumerate() {
+        for (i, d) in DIACRITICS.iter().enumerate() {
             if char == d.diacrit {
                 self.advance();
                 return Some(Token::new(TokenKind::Diacritic(i as u8), &char.to_string(), self.group, self.line, start, self.pos))

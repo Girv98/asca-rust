@@ -4,9 +4,9 @@ use crate::rule::BinMod;
 use super::{FeatKind, NodeKind};
 
 #[derive(Debug, Clone)]
-pub(crate) struct Diacritic {
+pub(crate) struct Diacritic<'a> {
     #[allow(unused)]
-    pub(crate) name: String,
+    pub(crate) name: &'a str,
     pub(crate) diacrit: char,
     pub(crate) prereqs: DiaMods,
     pub(crate) payload: DiaMods,
@@ -19,6 +19,7 @@ pub(crate) struct DiaMods {
 }
 
 impl DiaMods {
+    #[allow(unused)]
     pub(crate) fn new() -> Self {
         Self { 
             nodes: [();NodeKind::Pharyngeal as usize + 1].map(|_| None), 

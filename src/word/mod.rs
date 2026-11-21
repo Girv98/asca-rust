@@ -23,7 +23,7 @@ use std :: {
 use crate :: {
     error :: { ASCAError, AliasRuntimeError, RuleRuntimeError, WordSyntaxError }, 
     rule  :: { Alpha, AlphaChar, BinMod, ModKind, Modifiers, Position, SpecMod, SupraSegs }, 
-    CARDINALS_MAP, CARDINALS_TRIE, DIACRITS
+    CARDINALS_MAP, CARDINALS_TRIE, DIACRITICS
 };
 
 use crate  :: alias :: {
@@ -613,7 +613,7 @@ impl Word {
     }
 
     fn apply_diacritic(input: &str, c: char, i: &mut usize, sy: &mut Syllable) -> Result<(), ASCAError> {
-        let Some(d) = DIACRITS.iter().find(|d| d.diacrit == c) else {
+        let Some(d) = DIACRITICS.iter().find(|d| d.diacrit == c) else {
             return Err(WordSyntaxError::UnknownChar(input.to_owned(), *i).into())
         };
 

@@ -1,7 +1,7 @@
 use crate :: { 
     error :: AliasSyntaxError, 
     word  :: { FeatureCategory, SupraKind }, 
-    CARDINALS_TRIE, DIACRITS
+    CARDINALS_TRIE, DIACRITICS
 };
 
 use super :: { AliasKind, AliasPosition, AliasToken, AliasTokenKind, NamedEscape };
@@ -276,7 +276,7 @@ impl<'a> AliasLexer<'a> {
 
         let mut char = self.curr_char();
         if char == '\'' { char = 'ʼ'; }
-        for (i, d) in DIACRITS.iter().enumerate() {
+        for (i, d) in DIACRITICS.iter().enumerate() {
             if char == d.diacrit {
                 self.advance();
                 return Some(AliasToken::new(AliasTokenKind::Diacritic(i as u8), char.to_string(), AliasPosition::new(self.kind, self.line, start, self.pos)))
