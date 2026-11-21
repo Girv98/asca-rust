@@ -285,18 +285,7 @@ impl Word {
             'g' => 'ɡ',
             '?' => 'ʔ',
             '!' => 'ǃ',
-            '^' => match txt.get(*index+1) {
-                Some(asdf) => match asdf {
-                    'ǃ' | '!' => { *index += 1; 'ǃ' },
-                    
-                    'ʘ' | 'ǀ' | 'ǁ' | '‼' | 'ǂ' |
-                    'q' | 'ɢ' | 'ɴ' | 'χ' | 'ʁ' => {
-                        *index += 1; *asdf
-                    },
-                    _ => '^'
-                },
-                None => '^',
-            },
+            '^' => '͡',
             '"' => match txt.get(*index+1) {
                 Some(asdf) => match asdf {
                     '\'' | 'ˈ' => { *index += 1; 'ʼ' },
@@ -642,7 +631,7 @@ impl Word {
         Ok(())
     }
 
-    fn get_segment(&mut self, input: &str, txt: &mut Vec<char>, i: &mut usize, sy: &mut Syllable, aliases: &[Transformation]) -> Result<(), ASCAError> {
+    fn get_segment(&mut self, input: &str, txt: &mut [char], i: &mut usize, sy: &mut Syllable, aliases: &[Transformation]) -> Result<(), ASCAError> {
         let start = *i;
         let first = Self::as_ipa(txt, i);
         let mut buffer = first.to_string();
@@ -658,20 +647,7 @@ impl Word {
             if Self::match_alias(&txt[..], *i, aliases).is_some() {
                 break;
             }
-            let c = Self::as_ipa(txt, i);
-            let cands = [c, '\u{0361}', '\u{035C}'];
-            let n = if txt[*i] == '^' { 3 } else { 1 };
-
-            let Some(ch) = cands[..n].iter().copied().find(|&ch| {
-                buffer.push(ch);
-                let ok = CARDINALS_TRIE.contains_prefix(buffer.as_str());
-                buffer.pop();
-                ok
-            }) else {
-                break;
-            };
-
-            buffer.push(ch);
+            buffer.push(Self::as_ipa(txt, i));
             *i += 1;
             if let Some(seg) = CARDINALS_MAP.get(&buffer) {
                 best = Some((*i, *seg));
