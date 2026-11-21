@@ -991,7 +991,7 @@ impl SubRule {
         }
 
 
-        if elements.len() % 2 != 0 && self.rule_type != RuleType::MetaOrdered {
+        if !elements.len().is_multiple_of(2) && self.rule_type != RuleType::MetaOrdered {
             let middle_group = &elements[elements.len()/2];
 
             for z in 0..(middle_group.len()/2) {
