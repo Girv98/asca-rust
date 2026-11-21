@@ -5,7 +5,7 @@ NEXT RELEASE
 Breaking Changes:
 * Lib: 
     * Labiodentals `p͡f`, `b͡v`, `f`, `v` are now `[-strident]`
-        * This makes ɸ > f just a change of [+labiodental]
+        * This makes `ɸ > f` just a change of [+labiodental]
     * `[+nasal]` to fricatives, trills, and implosives to produce pre-nasalisation instead of nasalisation
 
 Non-breaking Changes:
@@ -25,6 +25,7 @@ Fixes:
 * Lib:
     * `ᵐp̪` is no longer wrongly [+voice] and clashing with `ᵐb̪`
     * Approximant diacritic now has a payload of `[+son, +approx, +cont]` from just `[+approx]`
+    * Malformed words with misplaced tone numbers, e.g. `ta.5`, no longer hang
 
 Meta: 
 * New `.seg` file format to allow for easier additions/changes to inbuild segments. 
