@@ -7,6 +7,11 @@ Breaking Changes:
     * Labiodentals `p͡f`, `b͡v`, `f`, `v` are now `[-strident]`
         * This makes `ɸ > f` just a change of [+labiodental]
     * `[+nasal]` to fricatives, trills, and implosives to produce pre-nasalisation instead of nasalisation
+    * `$` in an environment now specifically matches word-internal syllable boundaries, i.e. not word-boundaries
+        * This is consistent with other SCAs such as Lexurgy.
+        * `$` in the input and output will continue to match word boundaries as this would have *consequences*
+        * To target both syllable boundaries and word boundaries, use a set e.g. `* > e / _{$, #}`
+        * Structures match whole syllables and so are not affected by this change.
 
 Non-breaking Changes:
 * Lib:
@@ -20,12 +25,27 @@ Features:
         * New `double` feature to encode doubly articulated stops, implosives, fricatives etc. such as `t͡p`, `q͜ʡ`, and `ʃ͜x`
     * Trilled affricates, rhotic fricatives, and rhotic affricates such as `d͡r` and `d͡ɻ̝`
     * Non-rhotic taps such as `t̆`
+    * Diacritics that have above or below variants can now be used interchangeably
+        * i.e. `d͡r` can be `d͜r` instead
+        * The "canonical" diacritic will still be used in the output
+    * Affricate ligatures such as `ʧ` and `ʤ` can now be used
+    * (feat/fix) User aliases applied before any word parsing
+        * Allows for tone numbers, stress markers, and length markers to be aliased
+
 
 Fixes:
 * Lib:
+    * Insertion
+        * Insertion has been overhauled in an effort to be more consistent
     * `ᵐp̪` is no longer wrongly [+voice] and clashing with `ᵐb̪`
     * Approximant diacritic now has a payload of `[+son, +approx, +cont]` from just `[+approx]`
     * Malformed words with misplaced tone numbers, e.g. `ta.5`, no longer hang
+    * Metathesis
+        * Flipped syllable boundaries are properly skipped
+        * Groups > 4 work as expected
+    * Negation
+        * Matching syllable references works properly with negation
+        * Negation with sets works as expected
 
 Meta: 
 * New `.seg` file format to allow for easier additions/changes to inbuild segments. 
