@@ -21,12 +21,15 @@ impl SubRule {
                 },
                 &MatchElement::LongSegment(i, _) => {
                     *pos = i;
-                    if res_phrase[i.word_index].syllables.len() <= 1 && res_phrase[i.word_index].syllables[i.syll_index].segments.len() <= 1 {
+
+                    let seg_len = phrase.seg_length_at(i);
+
+                    if res_phrase[i.word_index].syllables.len() <= 1 && res_phrase[i.word_index].syllables[i.syll_index].segments.len() <= seg_len {
                         return Err(RuleRuntimeError::DeletionOnlySeg)
                     }
                     // remove segment
                     
-                    for _ in 0..phrase.seg_length_at(i) {
+                    for _ in 0..seg_len {
                         res_phrase[i.word_index].syllables[i.syll_index].segments.remove(i.seg_index);
                     }
                     // if that was the only segment in that syllable, remove the syllable
