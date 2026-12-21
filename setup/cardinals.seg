@@ -86,8 +86,8 @@
 ++-|---- ---- -|+--|00|+-|000000|00 = d[{06}{2E}]                                           # V  Plain Tap
 +--|+--- ---- -|---|00|+-|000000|00 = θ                                                     # Vl Plain Fricative
 +--|+--- ---- -|+--|00|+-|000000|00 = ð                                                     # V  Plain Fricative
-+--|---- +--- -|---|00|+-|000000|00 = t[{61}{5C}]θ                                          # Vl Plain Affricate
-+--|---- +--- -|+--|00|+-|000000|00 = d[{61}{5C}]ð                                          # V  Plain Affricate
++--|---- +--- -|---|00|+-|000000|00 = t[{61}{5C}]θ 𝼤                                        # Vl Plain Affricate
++--|---- +--- -|+--|00|+-|000000|00 = d[{61}{5C}]ð 𝼟                                        # V  Plain Affricate
 ++-|++-- ---- -|---|00|+-|000000|00 = θ{1E}                                                 # Vl Plain Approx
 ++-|++-- ---- -|+--|00|+-|000000|00 = ð{1E}                                                 # V  Plain Approx
 
@@ -125,8 +125,8 @@
 ++-|--+- ---- -|+--|00|+-|000000|00 = ɺ                                                     # V  Lateral Tap
 +--|+-+- ---- -|---|00|+-|000000|00 = ɬ                                                     # Vl Lateral Fricative
 +--|+-+- ---- -|+--|00|+-|000000|00 = ɮ                                                     # V  Lateral Fricative
-+--|--+- +--- -|---|00|+-|000000|00 = t[{61}{5C}]ɬ                                          # Vl Lateral Affricate
-+--|--+- +--- -|+--|00|+-|000000|00 = d[{61}{5C}]ɮ                                          # V  Lateral Affricate
++--|--+- +--- -|---|00|+-|000000|00 = t[{61}{5C}]ɬ 𝼢                                        # Vl Lateral Affricate
++--|--+- +--- -|+--|00|+-|000000|00 = d[{61}{5C}]ɮ 𝼠                                        # V  Lateral Affricate
 ++-|+++- ---- -|---|00|+-|000000|00 = l[{0A}{25}]                                           # Vl Lateral Approx
 ++-|+++- ---- -|+--|00|+-|000000|00 = l                                                     # V  Lateral Approx
 
@@ -137,15 +137,15 @@
 
 +--|+--+ ---- -|---|00|+-|000000|00 = [ⁿᶯᶮᵑᶰᵐ]θ                                             # Vl PN Plain Fricative
 +--|+--+ ---- -|+--|00|+-|000000|00 = [ⁿᶯᶮᵑᶰᵐ]ð                                             # V  PN Plain Fricative
-+--|---+ +--- -|---|00|+-|000000|00 = [ⁿᶯᶮᵑᶰᵐ]t[{61}{5C}]θ                                  # Vl PN Plain Affricate
-+--|---+ +--- -|+--|00|+-|000000|00 = [ⁿᶯᶮᵑᶰᵐ]d[{61}{5C}]ð                                  # V  PN Plain Affricate
++--|---+ +--- -|---|00|+-|000000|00 = [ⁿᶯᶮᵑᶰᵐ]t[{61}{5C}]θ [ⁿᶯᶮᵑᶰᵐ]𝼤                        # Vl PN Plain Affricate
++--|---+ +--- -|+--|00|+-|000000|00 = [ⁿᶯᶮᵑᶰᵐ]d[{61}{5C}]ð [ⁿᶯᶮᵑᶰᵐ]𝼟                        # V  PN Plain Affricate
 # Vl  N Approx
 # V   N Approx
 
 +--|+--+ -+-- -|---|00|+-|000000|00 = [ⁿᶯᶮᵑᶰᵐ]s                                             # Vl PN Sibilant Fricative
 +--|+--+ -+-- -|+--|00|+-|000000|00 = [ⁿᶯᶮᵑᶰᵐ]z                                             # V  PN Sibilant Fricative
-+--|---+ ++-- -|---|00|+-|000000|00 = [ⁿᶯᶮᵑᶰᵐ]t[{61}{5C}]s                                  # Vl PN Sibilant Affricate
-+--|---+ ++-- -|+--|00|+-|000000|00 = [ⁿᶯᶮᵑᶰᵐ]d[{61}{5C}]z                                  # V  PN Sibilant Affricate
++--|---+ ++-- -|---|00|+-|000000|00 = [ⁿᶯᶮᵑᶰᵐ]t[{61}{5C}]s [ⁿᶯᶮᵑᶰᵐ]ʦ                        # Vl PN Sibilant Affricate
++--|---+ ++-- -|+--|00|+-|000000|00 = [ⁿᶯᶮᵑᶰᵐ]d[{61}{5C}]z [ⁿᶯᶮᵑᶰᵐ]ʣ                        # V  PN Sibilant Affricate
 # Vl  N Sibilant Approx
 # V   N Sibilant Approx
 
@@ -159,8 +159,8 @@
 
 +--|+-++ ---- -|---|00|+-|000000|00 = [ⁿᶯᶮᵑᶰᵐ]ɬ                                             # Vl PN Lateral Fricative
 +--|+-++ ---- -|+--|00|+-|000000|00 = [ⁿᶯᶮᵑᶰᵐ]ɮ                                             # V  PN Lateral Fricative
-+--|--++ +--- -|---|00|+-|000000|00 = [ⁿᶯᶮᵑᶰᵐ]t[{61}{5C}]ɬ                                  # Vl PN Lateral Affricate
-+--|--++ +--- -|+--|00|+-|000000|00 = [ⁿᶯᶮᵑᶰᵐ]d[{61}{5C}]ɮ                                  # V  PN Lateral Affricate
++--|--++ +--- -|---|00|+-|000000|00 = [ⁿᶯᶮᵑᶰᵐ]t[{61}{5C}]ɬ [ⁿᶯᶮᵑᶰᵐ]𝼢                        # Vl PN Lateral Affricate
++--|--++ +--- -|+--|00|+-|000000|00 = [ⁿᶯᶮᵑᶰᵐ]d[{61}{5C}]ɮ [ⁿᶯᶮᵑᶰᵐ]𝼠                        # V  PN Lateral Affricate
 # Vl  N Lateral Approx
 # V   N Lateral Approx
 
@@ -237,8 +237,8 @@
 
 +--|+--+ -+-- -|---|00|-+|000000|00 = [ⁿᶯᶮᵑᶰᵐ]ʃ                                             # Vl PN Sibilant Fricative
 +--|+--+ -+-- -|+--|00|-+|000000|00 = [ⁿᶯᶮᵑᶰᵐ]ʒ                                             # V  PN Sibilant Fricative
-+--|---+ ++-- -|---|00|-+|000000|00 = [ⁿᶯᶮᵑᶰᵐ]t[*{20}][{61}{5C}]ʃ                           # Vl PN Sibilant Affricate
-+--|---+ ++-- -|+--|00|-+|000000|00 = [ⁿᶯᶮᵑᶰᵐ]d[*{20}][{61}{5C}]ʒ                           # V  PN Sibilant Affricate
++--|---+ ++-- -|---|00|-+|000000|00 = [ⁿᶯᶮᵑᶰᵐ]t[*{20}][{61}{5C}]ʃ [ⁿᶯᶮᵑᶰᵐ]ʧ                 # Vl PN Sibilant Affricate
++--|---+ ++-- -|+--|00|-+|000000|00 = [ⁿᶯᶮᵑᶰᵐ]d[*{20}][{61}{5C}]ʒ [ⁿᶯᶮᵑᶰᵐ]ʤ                 # V  PN Sibilant Affricate
 # Vl  N Sibilant Approx
 # V   N Sibilant Approx
 
@@ -378,8 +378,8 @@
                                                                                         # V  Sibilant Tap
 +--|+--- -+-- -|---|00|--|000000|00 = ʂ                                                 # Vl Sibilant Fricative
 +--|+--- -+-- -|+--|00|--|000000|00 = ʐ                                                 # V  Sibilant Fricative
-+--|---- ++-- -|---|00|--|000000|00 = ʈ[{61}{5C}]ʂ                                      # Vl Sibilant Affricate
-+--|---- ++-- -|+--|00|--|000000|00 = ɖ[{61}{5C}]ʐ                                      # V  Sibilant Affricate
++--|---- ++-- -|---|00|--|000000|00 = ʈ[{61}{5C}]ʂ ꭧ                                   # Vl Sibilant Affricate
++--|---- ++-- -|+--|00|--|000000|00 = ɖ[{61}{5C}]ʐ ꭦ                                   # V  Sibilant Affricate
 ++-|++-- -+-- -|---|00|--|000000|00 = ʂ{1E}                                             # Vl Sibilant Approx
 ++-|++-- -+-- -|+--|00|--|000000|00 = ʐ{1E}                                             # V  Sibilant Approx
 
@@ -404,8 +404,8 @@
 ++-|--+- ---- -|+--|00|--|000000|00 = ɭ[{06}{2E}]                                       # V  Lateral Tap
 +--|+-+- ---- -|---|00|--|000000|00 = ꞎ                                                # Vl Lateral Fricative
 +--|+-+- ---- -|+--|00|--|000000|00 = 𝼅                                                 # V  Lateral Fricative
-+--|--+- +--- -|---|00|--|000000|00 = ʈ[{61}{5C}]ꞎ                                     # Vl Lateral Affricate
-+--|--+- +--- -|+--|00|--|000000|00 = ɖ[{61}{5C}]𝼅                                      # V  Lateral Affricate
++--|--+- +--- -|---|00|--|000000|00 = [ʈt][{61}{5C}]ꞎ 𝼣                                # Vl Lateral Affricate
++--|--+- +--- -|+--|00|--|000000|00 = [ɖd][{61}{5C}]𝼅 𝼡                                 # V  Lateral Affricate
 ++-|+++- ---- -|---|00|--|000000|00 = ɭ[{25}{0A}]                                       # Vl Lateral Approx
 ++-|+++- ---- -|+--|00|--|000000|00 = ɭ                                                 # V  Lateral Approx
 
@@ -423,8 +423,8 @@
 
 +--|+--+ -+-- -|---|00|--|000000|00 = [ᶯᶮᵑᶰᵐⁿ]ʂ                                         # Vl PN Sibilant Fricative
 +--|+--+ -+-- -|+--|00|--|000000|00 = [ᶯᶮᵑᶰᵐⁿ]ʐ                                         # V  PN Sibilant Fricative
-+--|---+ ++-- -|---|00|--|000000|00 = [ᶯᶮᵑᶰᵐⁿ]ʈ[{61}{5C}]ʂ                              # Vl PN Sibilant Affricate
-+--|---+ ++-- -|+--|00|--|000000|00 = [ᶯᶮᵑᶰᵐⁿ]ɖ[{61}{5C}]ʐ                              # V  PN Sibilant Affricate
++--|---+ ++-- -|---|00|--|000000|00 = [ᶯᶮᵑᶰᵐⁿ]ʈ[{61}{5C}]ʂ [ᶯᶮᵑᶰᵐⁿ]ꭧ                   # Vl PN Sibilant Affricate
++--|---+ ++-- -|+--|00|--|000000|00 = [ᶯᶮᵑᶰᵐⁿ]ɖ[{61}{5C}]ʐ [ᶯᶮᵑᶰᵐⁿ]ꭦ                   # V  PN Sibilant Affricate
 # Vl  N Sibilant Approx
 # V   N Sibilant Approx
 
@@ -437,8 +437,8 @@
 
 +--|+-++ ---- -|---|00|--|000000|00 = [ᶯᶮᵑᶰᵐⁿ]ꞎ                                        # Vl PN Lateral Fricative
 +--|+-++ ---- -|+--|00|--|000000|00 = [ᶯᶮᵑᶰᵐⁿ]𝼅                                         # V  PN Lateral Fricative
-+--|--++ +--- -|---|00|--|000000|00 = [ᶯᶮᵑᶰᵐⁿ]ʈ[{61}{5C}]ꞎ                             # Vl PN Lateral Affricate
-+--|--++ +--- -|+--|00|--|000000|00 = [ᶯᶮᵑᶰᵐⁿ]ɖ[{61}{5C}]𝼅                              # V  PN Lateral Affricate
++--|--++ +--- -|---|00|--|000000|00 = [ᶯᶮᵑᶰᵐⁿ]ʈ[{61}{5C}]ꞎ [ᶯᶮᵑᶰᵐⁿ]𝼣                # Vl PN Lateral Affricate
++--|--++ +--- -|+--|00|--|000000|00 = [ᶯᶮᵑᶰᵐⁿ]ɖ[{61}{5C}]𝼅 [ᶯᶮᵑᶰᵐⁿ]𝼡                 # V  PN Lateral Affricate
 # Vl  N Lateral Approx
 # V   N Lateral Approx
 
@@ -503,8 +503,8 @@
 
 +--|+--+ -+-- -|---|00|-+|+-+---|00 = [ᶮᵑᶰᵐⁿᶯ]ɕ                                         # Vl PN Sibilant Fricative
 +--|+--+ -+-- -|+--|00|-+|+-+---|00 = [ᶮᵑᶰᵐⁿᶯ]ʑ                                         # V  PN Sibilant Fricative
-+--|---+ ++-- -|---|00|-+|+-+---|00 = [ᶮᵑᶰᵐⁿᶯ]t[{61}{5C}]ɕ                              # Vl PN Sibilant Affricate
-+--|---+ ++-- -|+--|00|-+|+-+---|00 = [ᶮᵑᶰᵐⁿᶯ]d[{61}{5C}]ʑ                              # V  PN Sibilant Affricate
++--|---+ ++-- -|---|00|-+|+-+---|00 = [ᶮᵑᶰᵐⁿᶯ]t[{61}{5C}]ɕ [ᶮᵑᶰᵐⁿᶯ]ʨ                    # Vl PN Sibilant Affricate
++--|---+ ++-- -|+--|00|-+|+-+---|00 = [ᶮᵑᶰᵐⁿᶯ]d[{61}{5C}]ʑ [ᶮᵑᶰᵐⁿᶯ]ʥ                    # V  PN Sibilant Affricate
 # Vl  N Sibilant Approx
 # V   N Sibilant Approx
 
