@@ -206,7 +206,7 @@ impl SubRule {
 
         loop {
             if res_phrase.seg_count() > phrase_len_max {
-                return Err(RuleRuntimeError::InfiniteLoop(self.input.first().unwrap().position, res_phrase.clone(), res_phrase.clone()))
+                return Err(RuleRuntimeError::InfiniteLoop(self.input.first().unwrap().position, phrase.clone(), res_phrase.clone()))
             }
 
             self.alphas.borrow_mut().clear();
