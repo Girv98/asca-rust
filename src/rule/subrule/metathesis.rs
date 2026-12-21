@@ -1032,7 +1032,13 @@ impl SubRule {
         
         if let Some(next) = next_pos && let Some(last_action) = actions.last() {
             match self.calc_next_pos(last_action, &res_phrase, phrase, last_syll_len_change) {
-                Some(np) => *next = np,
+                Some(np) => {
+                    *next = np;
+                    if matches!(input.first(), Some(MatchElement::SyllBound(..))) {
+                        next.increment(&res_phrase);
+                    }
+
+                },
                 None => *next_pos = None,
             }
         }
@@ -1082,11 +1088,17 @@ impl SubRule {
         
         if let Some(next) = next_pos && let Some(last_action) = actions.last() {
             match self.calc_next_pos(last_action, &res_phrase, phrase, last_syll_len_change) {
-                Some(np) => *next = np,
+                Some(np) => {
+                    *next = np;
+                    if matches!(matched_elements.first(), Some(MatchElement::SyllBound(..))) {
+                        next.increment(&res_phrase);
+                    }
+
+                },
                 None => *next_pos = None,
             }
         }
-        // exit(1);
+
         Ok(res_phrase)
     }
 }

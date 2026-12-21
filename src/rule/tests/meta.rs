@@ -572,3 +572,20 @@ fn kakohe() {
     assert!(run("k..h > & | #_", "ka.ko.he", "ka.ho.ke"));
 }
 
+
+#[test]
+fn boundary_propagation() {
+    assert!(run("$C => &",      "stant", "s.tant"));
+    assert!(run("$C => & | #_", "stant", "stant"));
+
+    assert!(run("$C => &",      "sta.nt", "s.tan.t"));
+    assert!(run("$C => & | #_", "sta.nt", "stan.t"));
+
+
+    assert!(run("$(..)C => &",      "stant", "s.tant"));
+    assert!(run("$(..)C => & | #_", "stant", "stant"));
+
+    assert!(run("$..C => &",      "stant", "t.sant"));
+    assert!(run("$..C => & | #_", "stant", "stant"));
+
+}
