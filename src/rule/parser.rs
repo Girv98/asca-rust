@@ -478,6 +478,7 @@ impl ParseItem {
     pub(crate) fn is_opt_and_nullable(&self) -> bool {
         match self.kind {
             ParseElement::Optional(_, min, _) => min == 0,
+            ParseElement::OptEllipsis => true,
             _ => false
         }
     }
