@@ -1116,6 +1116,33 @@ impl SubRule {
         Ok((res_phrase, last_syll_change))
     }
 
+    fn find_next_seg_pos(&self, old_next_pos: SegPos, action_pos: SegPos, res_phrase: &Phrase, old_phrase: &Phrase, word_len_change: isize) -> Option<SegPos> {
+        if !old_phrase.in_bounds(old_next_pos) {
+            let old_next_syll = old_phrase[action_pos.word_index].syllables.get(action_pos.syll_index+1)?;
+            // Find next syllable in result, making sure that we don't accidentally match a previous syllable
+            let sp = res_phrase[action_pos.word_index].syllables.iter().enumerate().position(|(i, s)| *s == *old_next_syll && i > action_pos.syll_index.saturating_add_signed(word_len_change))?;
+            return Some(SegPos { word_index: action_pos.word_index, syll_index: sp, seg_index: 0 })
+        }
+
+        let old_syll = &old_phrase[action_pos.word_index].syllables[action_pos.syll_index];
+
+        let sub_arr: Vec<Segment> = old_syll.segments.range(old_next_pos.seg_index..old_syll.segments.len()).cloned().rev().collect::<Vec<_>>();
+
+        for (i, syll) in res_phrase[old_next_pos.word_index].syllables.iter().enumerate().skip(old_next_pos.syll_index.saturating_add_signed(word_len_change)) {
+            let mut segs = syll.segments.clone();
+            segs.make_contiguous().reverse();
+            
+            match segs.as_slices().0.windows(sub_arr.len()).position(|w| w == sub_arr) {
+                Some(s) => if s == 0 {
+                    return Some(SegPos { word_index: old_next_pos.word_index, syll_index: i, seg_index: syll.segments.len() - sub_arr.len() })
+                },
+                None => continue,
+            }
+        }
+
+        None
+    }
+
     // TODO: Explore instead of trying to calc new position, inserting an
     // uncreatable segment as a "pin" before transforming. Then after, 
     // find the "pin", remove it and start from there. 
@@ -1131,32 +1158,7 @@ impl SubRule {
                         syll_index: last_action.pos.syll_index,
                         seg_index: last_action.pos.seg_index + old_len.get() as usize,
                     };
-
-                    if !old_phrase.in_bounds(old_next_pos) {
-                        let old_next_syll = old_phrase[last_action.pos.word_index].syllables.get(last_action.pos.syll_index+1)?;
-                        // Find next syllable in result, making sure that we don't accidentally match a previous syllable
-                        let sp = res_phrase[last_action.pos.word_index].syllables.iter().enumerate().position(|(i, s)| *s == *old_next_syll && i > last_action.pos.syll_index.saturating_add_signed(word_len_change))?;
-                        return Some(SegPos { word_index: last_action.pos.word_index, syll_index: sp, seg_index: 0 })
-                    }
-
-                    let old_syll = &old_phrase[last_action.pos.word_index].syllables[last_action.pos.syll_index];
-
-                    let sub_arr: Vec<Segment> = old_syll.segments.range(old_next_pos.seg_index..old_syll.segments.len()).cloned().rev().collect::<Vec<_>>();
-
-                    for (i, syll) in res_phrase[old_next_pos.word_index].syllables.iter().enumerate().skip(old_next_pos.syll_index.saturating_add_signed(word_len_change)) {
-                        let mut segs = syll.segments.clone();
-                        segs.make_contiguous().reverse();
-                        
-                        match segs.as_slices().0.windows(sub_arr.len()).position(|w| w == sub_arr) {
-                            Some(s) => if s == 0 {
-                                return Some(SegPos { word_index: old_next_pos.word_index, syll_index: i, seg_index: syll.segments.len() - sub_arr.len() })
-                            },
-                            None => continue,
-                        }
-                        
-                    }
-
-                    None
+                    self.find_next_seg_pos(old_next_pos, last_action.pos, res_phrase, old_phrase, word_len_change)
                 },
                 Payload::Syllable(_) => {
                     Some(SegPos{
@@ -1189,39 +1191,16 @@ impl SubRule {
                     })
                 }
             },
-            ActionKind::InsertSegment(seg_len, ..) | ActionKind::DeleteSegment(seg_len) => {
+            ActionKind::InsertSegment(..) => {
+                self.find_next_seg_pos(last_action.pos, last_action.pos, res_phrase, old_phrase, word_len_change)
+            },
+            ActionKind::DeleteSegment(seg_len) => {
                 let old_next_pos = SegPos { 
                     word_index: last_action.pos.word_index,
                     syll_index: last_action.pos.syll_index,
                     seg_index: last_action.pos.seg_index + seg_len.get() as usize,
                 };
-
-                if !old_phrase.in_bounds(old_next_pos) {
-                    let Some(old_next_syll) = old_phrase[last_action.pos.word_index].syllables.get(last_action.pos.syll_index+1) else {
-                        return Some(old_next_pos)
-                    };
-                    // Find next syllable in result, making sure that we don't accidentally match a previous syllable
-                    let sp = res_phrase[last_action.pos.word_index].syllables.iter().enumerate().position(|(i, s)| *s == *old_next_syll && i > last_action.pos.syll_index.saturating_add_signed(word_len_change))?;
-                    return Some(SegPos { word_index: last_action.pos.word_index, syll_index: sp, seg_index: 0 })
-                }
-
-                let old_syll = &old_phrase[last_action.pos.word_index].syllables[last_action.pos.syll_index];
-
-                let sub_arr: Vec<Segment> = old_syll.segments.range(old_next_pos.seg_index..old_syll.segments.len()).cloned().rev().collect::<Vec<_>>();
-
-                for (i, syll) in res_phrase[old_next_pos.word_index].syllables.iter().enumerate().skip(old_next_pos.syll_index.saturating_add_signed(word_len_change)) {
-                    let mut segs = syll.segments.clone();
-                    segs.make_contiguous().reverse();
-                    
-                    match segs.as_slices().0.windows(sub_arr.len()).position(|w| w == sub_arr) {
-                        Some(s) => if s == 0 {
-                            return Some(SegPos { word_index: old_next_pos.word_index, syll_index: i, seg_index: (syll.segments.len() - 1).saturating_sub(sub_arr.len()) })
-                        },
-                        None => continue,
-                    }
-                    
-                }
-                None
+                self.find_next_seg_pos(old_next_pos, last_action.pos, res_phrase, old_phrase, word_len_change)
             },
             // These may not be right
             ActionKind::InsertSyllable(_) => {

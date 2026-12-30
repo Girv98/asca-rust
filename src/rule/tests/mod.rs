@@ -2592,3 +2592,25 @@ fn phrase_padding() {
     assert!(run(test_rule, "an   ban ", "en   ben"));
     assert!(run(test_rule, " an ban",  "en ben")); // TODO: See NOTE in Phrase::render()
 }
+
+#[test]
+fn sub_insert_calc_next_pos() {
+    // Regression tests for issue #13: InsertSegment / DeleteSegment next-pos calculation
+    assert!(run("-V:[+long]=1 > 1:[-long] ə $ 1:[-long]", "pat",    "pə.paə.atə.t"));
+    assert!(run("-V:[+long]=1 > 1:[-long] ə $ 1:[-long]", "pa.ta",  "pə.paə.a.tə.taə.a"));
+    assert!(run("-V:[+long]=1 > 1:[-long] ə $ 1:[-long]", "tːaːkː", "tə.taːkə.k"));
+    assert!(run("-V:[+long]=1 > 1:[-long] ə $ 1:[-long]", "paːt",   "pə.paːtə.t"));
+
+    assert!(run("-V:[+long]=1 > 1:[-long] ə 1:[-long]", "pat",    "pəpaəatət"));
+    assert!(run("-V:[+long]=1 > 1:[-long] ə 1:[-long]", "paːt",   "pəpaːtət"));
+    assert!(run("-V:[+long]=1 > 1:[-long] ə 1:[-long]", "tːaːkː", "tətaːkək"));
+    assert!(run("-V:[+long]=1 > 1:[-long] ə 1:[-long]", "pa.ta",  "pəpaəa.tətaəa"));
+
+    assert!(run("-V:-{[-long]}=1 > 1:[-long] ə $ 1:[-long]", "tːkː", "tə.tkə.k"));
+    assert!(run("-V:-{[-long]}=1 > 1:[-long] ə 1:[-long]",   "tːkː", "tətkək"));
+
+    assert!(run("p > p ə p",      "pa",   "pəpa"));
+    assert!(run("t > t ə t",      "pat",  "patət"));
+    assert!(run("p > p a:[+long]", "pəta", "paːəta"));
+    assert!(run("p C > p",        "pkta", "pta"));
+}
